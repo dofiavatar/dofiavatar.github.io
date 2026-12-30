@@ -36,6 +36,10 @@ Both models build on a multimodal diffusion transformer that combines the refere
 
 **Streaming.** Rolling Forcing trains the 5B model to refine neighboring video chunks together using its own generated history. This helps motion flow across chunk boundaries. As audio arrives, the model reuses cached attention states and decodes only new frames.
 
+![Figure 5. Four Ascend NPUs split the video sequence for parallel transformer inference. The timeline shows decoding, transfer, and H.264 encoding overlapping with subsequent predictions.](assets/figures/inference.png)
+
+*Figure 5. Parallel streaming inference.* To stream **1280 × 704 video at 24 FPS**, DofiAvatar-5B distributes video tokens across four Ascend 910B4 NPUs. While the transformer predicts the next chunk, TinyVAE decodes earlier chunks and the CPU encodes the frames as H.264.
+
 **Offline.** With distribution matching distillation, the 14B model denoises a complete segment in four steps. To preserve motion across longer sequences, we carry the final latent frames of each segment into the next.
 
 ## Benchmarks
