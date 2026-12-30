@@ -8,33 +8,41 @@
 <p align="center">
   <a href="https://dofiavatar.github.io/"><strong>Project page ↗</strong></a> &nbsp;·&nbsp;
   <a href="#demos">Demos</a> &nbsp;·&nbsp;
-  <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
 
-DofiAvatar animates a single image using speech, singing, or text prompts.
+We present **DofiAvatar**, which animates a single reference image using audio and text. Speech or singing drives lip movements and facial expressions, while text prompts direct gestures. By combining few-step distillation with incremental decoding, we bring real-time avatar generation to **a single accelerator**.
 
-- **Streaming · 5B** — 480p at 24 FPS on one Ascend 910B4 for an estimated **$0.005/min**. The four single-accelerator baselines cost **6–34× as much**.
-- **Offline · 14B** — 720p at 24 FPS in four steps for an estimated **$0.35/min**. The offline baselines cost **1.4–23× as much**.
+- **DofiAvatar-5B · Streaming** generates 480p video at 24 FPS on a single Ascend 910B4 for an estimated **$0.005 per minute**.
+- **DofiAvatar-14B · Offline** renders 720p video at 24 FPS in four denoising steps for an estimated **$0.35 per minute**.
 
 ![Estimated cost versus EMTD Overall for ten configurations. DofiAvatar-5B leads the streaming group at 5.452 and USD 0.005 per minute. DofiAvatar-14B leads the offline group at 5.688 and USD 0.35 per minute.](assets/figures/cost-quality.svg)
 
 ## Demos
 
-<p align="center">
-  <a href="https://dofiavatar.github.io/assets/reels/review-R23-T12.mp4"><img width="31%" src="assets/reels/review-R23-T12.jpg" alt="Talking — a speaker addressing the camera"></a>
-  <a href="https://dofiavatar.github.io/assets/reels/review-R23-C09.mp4"><img width="10%" src="assets/reels/review-R23-C09.jpg" alt="Virtual character — a silver-haired speaker"></a>
-  <a href="https://dofiavatar.github.io/assets/reels/review-S04.mp4"><img width="32.4%" src="assets/reels/review-S04.jpg" alt="Singing — a vocalist by a window"></a>
-  <a href="https://dofiavatar.github.io/assets/reels/review-R23-A03.mp4"><img width="10%" src="assets/reels/review-R23-A03.jpg" alt="Virtual animal — a blue-eyed cat"></a>
-  <a href="https://dofiavatar.github.io/assets/reels/review-D14-I25.mp4"><img width="12.2%" src="assets/reels/review-D14-I25.jpg" alt="Text-guided motion — a woman holding a rose"></a>
-</p>
+Each clip pairs the reference image with the generated video. The first four show audio-driven animation of people, a virtual character, and a cat. In the final clip, a text prompt directs the woman to bring a rose toward the camera.
+
+https://github.com/user-attachments/assets/a23de600-3cc9-47c7-8686-91634e266a0c
 
 <p align="center"><a href="https://dofiavatar.github.io/#examples"><strong>Explore all 25 demos with reference images ↗</strong></a></p>
+
+## Architecture
+
+Both models build on a multimodal diffusion transformer that combines the reference image, recent frames, audio, and text. Before distillation, we give extra weight to faces, lips, and hands during fine-tuning and use preference optimization to improve hand detail.
+
+![Training and inference architecture from Figure 4. The model learns from video, audio and text, then undergoes hand-focused preference optimization and streaming distillation. A rolling window reuses cached history during inference.](assets/figures/architecture.png)
+
+**Streaming.** Rolling Forcing trains the 5B model to refine neighboring video chunks together using its own generated history. This helps motion flow across chunk boundaries. As audio arrives, the model reuses cached attention states and decodes only new frames.
+
+**Offline.** With distribution matching distillation, the 14B model denoises a complete segment in four steps. To preserve motion across longer sequences, we carry the final latent frames of each segment into the next.
 
 ## Benchmarks
 
 ### 1. Inference efficiency
+
+**DofiAvatar-5B** was the only model in our single-accelerator tests to keep up with playback (**RTF 0.85**). The four streaming baselines cost **6–34× as much** per generated minute. For offline video, the four baselines cost **1.4–23× as much** as **DofiAvatar-14B**.
 
 <table>
   <thead><tr><th align="left">Model</th><th align="right">Params</th><th align="right">Resolution</th><th align="right">FPS</th><th align="right">Hardware</th><th align="right">RTF ↓</th><th align="right">USD/min ↓</th></tr></thead>
@@ -55,11 +63,11 @@ DofiAvatar animates a single image using speech, singing, or text prompts.
   </tbody>
 </table>
 
-*RTF = inference time / video duration. Values below 1 indicate real-time throughput. Estimates use service prices or equivalent H20 rental rates (Table 3).*
+*RTF = inference time / video duration. Cost estimates use published service prices or equivalent H20 rental rates (Table 3).*
 
 ### 2. Generation quality
 
-DofiAvatar ranks first on **7 of 8 datasets** in the streaming group and **5 of 8** in the offline group.
+Both models achieved the **highest Overall scores on EMTD and HDTF** in their respective groups. DofiAvatar-5B led the streaming group on **7 of 8 datasets**, and DofiAvatar-14B led the offline group on **5 of 8**.
 
 <table>
   <thead><tr><th align="left">Model</th><th align="right">EMTD</th><th align="right">HDTF</th><th align="right">Talking<br>Short</th><th align="right">Talking<br>Long</th><th align="right">Singing</th><th align="right">Virtual<br>Human</th><th align="right">Virtual<br>Animal</th><th align="right">TI2V</th></tr></thead>
@@ -80,12 +88,6 @@ DofiAvatar ranks first on **7 of 8 datasets** in the streaming group and **5 of 
 </table>
 
 *Overall scores ↑ (Tables 4–7). Bold = best in group. — = unavailable. † First 15 seconds of audio on the five in-house datasets.*
-
-## Architecture
-
-Both models use a multimodal diffusion transformer. Rolling Forcing trains the 5B model to refine adjacent video chunks together. The 14B model denoises each full segment in four steps.
-
-![Training and inference architecture from Figure 4. The model learns from video, audio and text, then undergoes hand-focused preference optimization and streaming distillation. A rolling window reuses cached history during inference.](assets/figures/architecture.png)
 
 ## Citation
 
