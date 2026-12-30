@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b10">
+  <meta name="description" content="DofiAvatar. Expressive, controllable avatar generation across talking, singing, virtual characters, animals, and text-guided motion.">
+  <title>DofiAvatar — A voice. A world of possibility.</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-600.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=hero-center">
+  <link rel="stylesheet" href="modes.css">
+  <link rel="stylesheet" href="performance.css">
+  <script src="media-data.js?v=review6" defer></script>
+  <script src="app.js?v=7" defer></script>
+  <script src="modes.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#talking">Skip to video showcases</a>
+  <header class="header">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="26" alt="">DofiAvatar<span class="brand-label">RESEARCH</span></a>
+    <nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#introduction">Introduction</a><a href="#examples">Examples</a><a href="#research">Research</a></nav>
+    <a class="header-paper" data-paper hidden target="_blank" rel="noopener">View on arXiv <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="top">
+    <section id="explore" class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> AUDIO-DRIVEN. TEXT-GUIDED. REAL-TIME.</div>
+        <h1 id="hero-title">DofiAvatar<span class="title-dot">.</span></h1>
+        <h2>A voice. <span>A world of possibility.</span></h2>
+        <p>Expressive avatars from a single image, guided by voice and text.</p>
+        <div class="hero-actions"><a class="button primary" href="#talking">Explore the films <span aria-hidden="true">↘</span></a><a class="button secondary" data-paper hidden target="_blank" rel="noopener">Paper on arXiv <span aria-hidden="true">↗</span></a></div>
+        <div class="byline">AI Interaction Group, Douyin, ByteDance</div>
+      </div>
+      <div class="hero-stage" id="hero-stage" aria-label="Selected avatar performances"></div>
+    </section>
+    <section id="introduction" aria-label="Introduction">
+      <section id="modes" class="generation-modes" aria-labelledby="modes-title">
+        <div class="modes-heading">
+          <div><p class="modes-kicker">ONE FAMILY. TWO PURPOSES.</p><h2 id="modes-title">Two models.<br><span>Two ways to create.</span></h2></div>
+          <div class="modes-intro"><p>In the moment, or made for the screen. <br>Choose the model that fits the experience.</p><button class="workflow-control" id="workflow-control" aria-controls="mode-workflows"><span aria-hidden="true">▶</span> <span id="workflow-control-label">Play workflow</span></button></div>
+        </div>
+        <div class="mode-grid" id="mode-workflows">
+          <article class="mode-column streaming-mode" aria-labelledby="streaming-title">
+          <div class="mode-card">
+            <div class="mode-card-heading"><div><span class="mode-brand">DOFIAVATAR</span><h3 id="streaming-title">Streaming</h3></div><span class="mode-model">5<span>B</span></span></div>
+            <p class="mode-description">A continuous performance, as audio arrives.</p>
+            <div class="mode-workflow" role="img" aria-label="Streaming workflow illustration: incoming audio, chunk generation, and video playback overlap.">
+              <div class="workflow-caption"><span>CONTINUOUS FLOW</span><span class="workflow-state" id="streaming-state">Playing while generating</span></div>
+              <div class="flow-row"><span class="flow-label">Audio</span><div class="chunk-track" data-workflow-track="stream-audio"></div></div>
+              <div class="flow-row"><span class="flow-label">Generate</span><div class="chunk-track" data-workflow-track="stream-generate"></div></div>
+              <div class="flow-row"><span class="flow-label">Play</span><div class="chunk-track" data-workflow-track="stream-play"></div></div>
+            </div>
+          </div>
+        <div class="performance-model" role="group" aria-label="Streaming cost and specifications">
+          <div class="performance-price"><strong>$0.005</strong><span>/ min</span></div>
+          <div class="performance-comparison"><p><strong>6–34×</strong> lower cost</p><span>vs. evaluated real-time models</span></div>
+          <div class="performance-benefits"><span><strong>480p · 24 FPS</strong>Real-time output</span><span><strong>1 × Ascend 910B4</strong>Streaming deployment</span></div>
+        </div>
+          </article>
+          <article class="mode-column offline-mode" aria-labelledby="offline-title">
+          <div class="mode-card">
+            <div class="mode-card-heading"><div><span class="mode-brand">DOFIAVATAR</span><h3 id="offline-title">Offline</h3></div><span class="mode-model">14<span>B</span></span></div>
+            <p class="mode-description">A complete performance, rendered before playback.</p>
+            <div class="mode-workflow" role="img" aria-label="Offline workflow illustration: a complete audio input passes through four denoising steps, then the finished video becomes available.">
+              <div class="workflow-caption"><span>COMPLETE SEQUENCE</span><span class="workflow-state" id="offline-state">Denoising · step 4 of 4</span></div>
+              <div class="flow-row"><span class="flow-label">Audio</span><div class="chunk-track complete-input" data-workflow-track="offline-audio"></div></div>
+              <div class="flow-row"><span class="flow-label">Denoise</span><div class="chunk-track denoise-track" data-workflow-track="offline-generate"></div></div>
+              <div class="flow-row"><span class="flow-label">Play</span><div class="chunk-track complete-output" data-workflow-track="offline-play"></div></div>
+            </div>
+          </div>
+        <div class="performance-model performance-offline" role="group" aria-label="Offline cost and specifications">
+          <div class="performance-price"><strong>$0.35</strong><span>/ min</span></div>
+          <div class="performance-comparison"><p><strong>1.4–23×</strong> lower cost</p><span>vs. evaluated offline models</span></div>
+          <div class="performance-benefits"><span><strong>720p · 24 FPS</strong>Video output</span><span><strong>4 steps</strong>Few-step generation</span></div>
+        </div>
+          </article>
+        </div>
+        <div class="modes-footnote" hidden><a data-paper hidden target="_blank" rel="noopener">Model details on arXiv</a></div>
+        <span class="sr-only" id="workflow-announcement" role="status"></span>
+      </section>
+    </section>
+    <section id="examples" aria-label="Examples">
+      <nav class="chapter-nav" aria-label="Video categories"><div><a href="#talking" class="active"><small>01</small>Talking</a><a href="#singing"><small>02</small>Singing</a><a href="#virtual-ip"><small>03</small>Virtual Character</a><a href="#virtual-animals"><small>04</small>Virtual Animals</a><a href="#ti2v"><small>05</small>TI2V <span>↗</span></a></div></nav>
+      <div class="showcases">
+        <section class="showcase" id="talking" data-category="talking" aria-labelledby="talking-heading">
+          <div class="section-head"><div class="section-title"><span class="section-number">01</span><h2 id="talking-heading">Talking<span class="heading-dot">.</span></h2></div><div class="section-description"><p>Speech-driven lip sync, facial expression, and natural gestures.</p></div></div>
+          <div class="rail-shell"><div class="video-rail landscape" id="rail-talking" tabindex="0" role="region" aria-label="Talking videos"></div></div>
+          <div class="rail-footer"><div class="rail-controls"><span class="rail-position" aria-live="polite"></span><button data-scroll="-1" aria-label="Previous Talking videos">←</button><button data-scroll="1" aria-label="Next Talking videos">→</button></div></div>
+        </section>
+        <section class="showcase" id="singing" data-category="singing" aria-labelledby="singing-heading">
+          <div class="section-head"><div class="section-title"><span class="section-number">02</span><h2 id="singing-heading">Singing<span class="heading-dot">.</span></h2></div><div class="section-description"><p>Vocal expression and coordinated movement, from acoustic sessions to the stage.</p></div></div>
+          <div class="rail-shell"><div class="video-rail landscape" id="rail-singing" tabindex="0" role="region" aria-label="Singing videos"></div></div>
+          <div class="rail-footer"><div class="rail-controls"><span class="rail-position" aria-live="polite"></span><button data-scroll="-1" aria-label="Previous Singing videos">←</button><button data-scroll="1" aria-label="Next Singing videos">→</button></div></div>
+        </section>
+        <section class="showcase" id="virtual-ip" data-category="virtual-ip" aria-labelledby="ip-heading">
+          <div class="section-head"><div class="section-title"><span class="section-number">03</span><h2 id="ip-heading">Virtual Character<span class="heading-dot">.</span></h2></div><div class="section-description"><p>Bring 3D, anime, and fantasy characters to life with a voice.</p></div></div>
+          <div class="rail-shell"><div class="video-rail portrait" id="rail-virtual-ip" tabindex="0" role="region" aria-label="Virtual Character videos"></div></div>
+          <div class="rail-footer"><div class="rail-controls"><span class="rail-position" aria-live="polite"></span><button data-scroll="-1" aria-label="Previous Virtual Character videos">←</button><button data-scroll="1" aria-label="Next Virtual Character videos">→</button></div></div>
+        </section>
+        <section class="showcase" id="virtual-animals" data-category="virtual-animals" aria-labelledby="animals-heading">
+          <div class="section-head"><div class="section-title"><span class="section-number">04</span><h2 id="animals-heading">Virtual Animals<span class="heading-dot">.</span></h2></div><div class="section-description"><p>Expressive animation for realistic animals and imagined creatures.</p></div></div>
+          <div class="rail-shell"><div class="video-rail portrait" id="rail-virtual-animals" tabindex="0" role="region" aria-label="Virtual Animals videos"></div></div>
+          <div class="rail-footer"><div class="rail-controls"><span class="rail-position" aria-live="polite"></span><button data-scroll="-1" aria-label="Previous Virtual Animals videos">←</button><button data-scroll="1" aria-label="Next Virtual Animals videos">→</button></div></div>
+        </section>
+        <section class="showcase ti2v" id="ti2v" data-category="ti2v" aria-labelledby="ti2v-heading">
+          <div class="section-head"><div class="section-title"><span class="section-number">05</span><h2 id="ti2v-heading">TI2V<span class="heading-dot">.</span></h2></div><div class="section-description"><p>A reference image. An action in words. Watch the character follow your direction.</p></div></div>
+          <div class="rail-shell"><div class="video-rail motion" id="rail-ti2v" tabindex="0" role="region" aria-label="TI2V videos and motion instructions"></div></div>
+          <div class="rail-footer"><div class="rail-controls"><span class="rail-position" aria-live="polite"></span><button data-scroll="-1" aria-label="Previous TI2V videos">←</button><button data-scroll="1" aria-label="Next TI2V videos">→</button></div></div>
+        </section>
+      </div>
+    </section>
+    <section id="research" class="research"><div><h2>Built on research.<br><span>Made to come alive.</span></h2><p>DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation</p><div class="research-authors">AI Interaction Group, Douyin, ByteDance, December 2026</div><div class="research-actions"><a class="button primary" data-paper hidden target="_blank" rel="noopener">View on arXiv ↗</a><button class="button secondary" id="citation-toggle" aria-expanded="false" aria-controls="citation">Cite this work <span>＋</span></button></div></div><div class="research-pipeline"><ol><li><span>01</span><div><h3>A diverse foundation</h3><p>Curated data across people, performances, and virtual worlds.</p></div></li><li><span>02</span><div><h3>Details that make a difference</h3><p>Fine-tuning and preference optimization for visual and motion quality.</p></div></li><li><span>03</span><div><h3>Ready for real time</h3><p>Few-step streaming distillation and hardware-aware inference.</p></div></li></ol></div><div class="citation" id="citation" hidden><div><span>BIBTEX</span><button id="copy-citation">Copy citation ↗</button></div><pre id="citation-text">@misc{dofiavatar2026,
+  title = {DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation},
+  author = {{AI Interaction Group, Douyin, ByteDance}},
+  year = {2026},
+  note = {Technical report}
+}</pre><span id="copy-status" role="status"></span></div></section>
+  </main>
+  <footer><a class="brand" href="#top"><img src="assets/mark.svg" width="23" height="23" alt="">DofiAvatar</a><span>A voice. A world of possibility.</span><a href="#top">Back to top ↑</a></footer>
+  <dialog id="video-dialog" aria-labelledby="dialog-category">
+    <div class="dialog-head"><div><span class="eyebrow" id="dialog-category">DOFIAVATAR</span></div><button id="dialog-close" aria-label="Close video">×</button></div>
+    <div class="dialog-body">
+      <video id="dialog-video" controls playsinline preload="none"></video>
+      <aside id="dialog-details">
+        <div class="eyebrow">REFERENCE IMAGE</div>
+        <button id="dialog-reference-button" class="dialog-reference-button" aria-label="Enlarge reference image"><img id="dialog-reference" alt="Reference image used for this example"><span>View full image ↗</span></button>
+        <div class="dialog-prompt" id="dialog-prompt" hidden><span class="eyebrow">MOTION INSTRUCTION</span><p id="dialog-prompt-text"></p><details><summary>Original instruction</summary><p id="dialog-original"></p></details></div>
+      </aside>
+      <div class="dialog-footer"><div><button id="dialog-prev" aria-label="Previous video">←</button><span id="dialog-position"></span><button id="dialog-next" aria-label="Next video">→</button></div></div>
+    </div>
+  </dialog>
+  <dialog id="reference-dialog" aria-labelledby="reference-title">
+    <div class="dialog-head"><div><span class="eyebrow" id="reference-category">INPUT IMAGE</span><h2 id="reference-title">Reference image</h2></div><button id="reference-close" aria-label="Close reference image">×</button></div>
+    <img id="reference-full" alt="">
+  </dialog>
+</body>
+</html>

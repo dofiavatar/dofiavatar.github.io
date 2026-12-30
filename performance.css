@@ -1,0 +1,27 @@
+/* Cost and specifications form the lower panel of each complete model card. */
+.performance-model{--performance-accent:#c4b5fd;min-width:0;padding:28px;background:#09090e40;border-top:1px solid rgba(var(--mode-rgb),.16)}
+.performance-offline{--performance-accent:#a7d1e5}
+.performance-price{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;white-space:nowrap}
+.performance-price strong{font-size:clamp(3.5rem,5.2vw,4.75rem);font-weight:500;line-height:1.08;letter-spacing:-3.5px;font-variant-numeric:lining-nums tabular-nums}
+.performance-price>span{font-size:1.125rem;color:#aaa4b5}
+.performance-comparison p{margin:0 0 8px;font-size:1.125rem;color:#d4cfdf}
+.performance-comparison strong{font-size:2rem;letter-spacing:-.8px;font-weight:500;color:var(--performance-accent);margin-right:5px}
+.performance-comparison>span{display:block;font-size:1rem;line-height:1.65;color:#aaa4b5}
+.performance-benefits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:24px;padding-top:22px;border-top:1px solid rgba(var(--mode-rgb),.13)}
+.performance-benefits>span{display:flex;flex-direction:column;gap:7px;font-size:.875rem;line-height:1.55;color:#aaa4b5}
+.performance-benefits strong{font-size:1.125rem;font-weight:500;color:#e5e1ec}
+@media(max-width:1050px){
+ .performance-model{padding:26px 20px}
+ .performance-price strong{font-size:clamp(3rem,6.4vw,4.5rem)}
+ .performance-benefits{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:700px){
+ .performance-model{padding-top:24px}
+ .performance-price strong{font-size:clamp(3.5rem,14vw,4.5rem);letter-spacing:-2.5px}
+ .performance-comparison strong{font-size:1.75rem}
+ .performance-benefits{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;margin-top:23px;padding-top:20px}
+}
+@media(max-width:380px){
+ .performance-model{padding-left:16px;padding-right:16px}
+ .performance-benefits{grid-template-columns:1fr}
+}
