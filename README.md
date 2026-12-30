@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://dofiavatar.github.io/"><strong>Project page ↗</strong></a> &nbsp;·&nbsp;
   <a href="#demos">Demos</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
@@ -13,7 +14,7 @@
   <a href="#citation">Citation</a>
 </p>
 
-DofiAvatar turns a single image into a live avatar. Speech or singing drives facial expressions and lip movements. A text prompt can direct a new gesture without interrupting the stream.
+DofiAvatar animates a single reference image in real time. As a person speaks or sings, the model synchronizes lip movements, expressions and gestures with the audio. You can change the action with a text prompt while the stream continues.
 
 **DofiAvatar-5B** streams 480p video at **24 FPS on a single Ascend 910B4**. We estimate the compute cost at **&#36;0.005 per minute** of generated video, or **&#36;0.30 per hour**. The four streaming baselines in our single-accelerator tests cost **6–34× as much**. DofiAvatar-5B also led the streaming group on seven of eight evaluation sets.
 
@@ -24,27 +25,27 @@ DofiAvatar turns a single image into a live avatar. Speech or singing drives fac
 ## Demos
 
 <p align="center">
-  <a href="assets/reels/review-R23-T12.mp4"><img width="31%" src="assets/reels/review-R23-T12.jpg" alt="Talking — a speaker addressing the camera"></a>
-  <a href="assets/reels/review-R23-C09.mp4"><img width="10%" src="assets/reels/review-R23-C09.jpg" alt="Virtual character — a silver-haired speaker"></a>
-  <a href="assets/reels/review-S04.mp4"><img width="32.4%" src="assets/reels/review-S04.jpg" alt="Singing — a vocalist by a window"></a>
-  <a href="assets/reels/review-R23-A03.mp4"><img width="10%" src="assets/reels/review-R23-A03.jpg" alt="Virtual animal — a blue-eyed cat"></a>
-  <a href="assets/reels/review-D14-I25.mp4"><img width="12.2%" src="assets/reels/review-D14-I25.jpg" alt="Text-guided motion — a woman holding a rose"></a>
+  <a href="https://dofiavatar.github.io/assets/reels/review-R23-T12.mp4"><img width="31%" src="assets/reels/review-R23-T12.jpg" alt="Talking — a speaker addressing the camera"></a>
+  <a href="https://dofiavatar.github.io/assets/reels/review-R23-C09.mp4"><img width="10%" src="assets/reels/review-R23-C09.jpg" alt="Virtual character — a silver-haired speaker"></a>
+  <a href="https://dofiavatar.github.io/assets/reels/review-S04.mp4"><img width="32.4%" src="assets/reels/review-S04.jpg" alt="Singing — a vocalist by a window"></a>
+  <a href="https://dofiavatar.github.io/assets/reels/review-R23-A03.mp4"><img width="10%" src="assets/reels/review-R23-A03.jpg" alt="Virtual animal — a blue-eyed cat"></a>
+  <a href="https://dofiavatar.github.io/assets/reels/review-D14-I25.mp4"><img width="12.2%" src="assets/reels/review-D14-I25.jpg" alt="Text-guided motion — a woman holding a rose"></a>
 </p>
 
-<p align="center"><em>Select a frame to open the video.</em></p>
+<p align="center"><a href="https://dofiavatar.github.io/#examples"><strong>Explore all 25 demos with reference images ↗</strong></a></p>
 
 <details>
-<summary><strong>Browse all 25 videos</strong> · Speech, singing, virtual characters, animals and directed motion</summary>
+<summary><strong>Direct video links</strong> · Five clips per category</summary>
 
 | Category | Examples |
 | :--- | :--- |
-| Talking | [01 (10s)](assets/reels/review-R23-T12.mp4) · [02 (54s)](assets/reels/review-R23-T06.mp4) · [03 (44s)](assets/reels/review-R23-T04.mp4) · [04 (7s)](assets/reels/review-R23-T09.mp4) · [05 (21s)](assets/reels/review-R23-T13.mp4) |
-| Singing | [01 (10s)](assets/reels/review-S04.mp4) · [02 (14s)](assets/reels/review-S05.mp4) · [03 (10s)](assets/reels/review-S07.mp4) · [04 (12s)](assets/reels/review-S08.mp4) · [05 (12s)](assets/reels/review-S11.mp4) |
-| Virtual characters | [01 (5s)](assets/reels/review-R23-C19.mp4) · [02 (5s)](assets/reels/review-R23-C01.mp4) · [03 (5s)](assets/reels/review-R23-C02.mp4) · [04 (5s)](assets/reels/review-R23-C09.mp4) · [05 (5s)](assets/reels/review-R23-C16.mp4) |
-| Virtual animals | [01 (5s)](assets/reels/review-R23-A14.mp4) · [02 (5s)](assets/reels/review-R23-A04.mp4) · [03 (5s)](assets/reels/review-R23-A03.mp4) · [04 (5s)](assets/reels/review-R23-A16.mp4) · [05 (5s)](assets/reels/review-R23-A17.mp4) |
-| Text-guided motion | [Rose](assets/reels/review-D14-I25.mp4) · [Basket](assets/reels/review-I48.mp4) · [Heart](assets/reels/review-V2-G07.mp4) · [Shush](assets/reels/review-G41.mp4) · [V sign](assets/reels/review-G09.mp4) |
+| [Talking](https://dofiavatar.github.io/#talking) | [01 (10s)](https://dofiavatar.github.io/assets/reels/review-R23-T12.mp4) · [02 (54s)](https://dofiavatar.github.io/assets/reels/review-R23-T06.mp4) · [03 (44s)](https://dofiavatar.github.io/assets/reels/review-R23-T04.mp4) · [04 (7s)](https://dofiavatar.github.io/assets/reels/review-R23-T09.mp4) · [05 (21s)](https://dofiavatar.github.io/assets/reels/review-R23-T13.mp4) |
+| [Singing](https://dofiavatar.github.io/#singing) | [01 (10s)](https://dofiavatar.github.io/assets/reels/review-S04.mp4) · [02 (14s)](https://dofiavatar.github.io/assets/reels/review-S05.mp4) · [03 (10s)](https://dofiavatar.github.io/assets/reels/review-S07.mp4) · [04 (12s)](https://dofiavatar.github.io/assets/reels/review-S08.mp4) · [05 (12s)](https://dofiavatar.github.io/assets/reels/review-S11.mp4) |
+| [Virtual characters](https://dofiavatar.github.io/#virtual-ip) | [01 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-C19.mp4) · [02 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-C01.mp4) · [03 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-C02.mp4) · [04 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-C09.mp4) · [05 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-C16.mp4) |
+| [Virtual animals](https://dofiavatar.github.io/#virtual-animals) | [01 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-A14.mp4) · [02 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-A04.mp4) · [03 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-A03.mp4) · [04 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-A16.mp4) · [05 (5s)](https://dofiavatar.github.io/assets/reels/review-R23-A17.mp4) |
+| [Text-guided motion](https://dofiavatar.github.io/#ti2v) | [Rose](https://dofiavatar.github.io/assets/reels/review-D14-I25.mp4) · [Basket](https://dofiavatar.github.io/assets/reels/review-I48.mp4) · [Heart](https://dofiavatar.github.io/assets/reels/review-V2-G07.mp4) · [Shush](https://dofiavatar.github.io/assets/reels/review-G41.mp4) · [V sign](https://dofiavatar.github.io/assets/reels/review-G09.mp4) |
 
-For the interactive gallery, download or clone this repository and open `index.html`. Each video includes its reference image. The text-guided examples also show the motion prompt.
+Select a category to compare each performance with its reference image, or open an individual clip. The [text-guided examples](https://dofiavatar.github.io/#ti2v) also include the motion prompts.
 
 </details>
 
@@ -62,7 +63,7 @@ At 24 FPS, one minute of speech requires **1,440 frames**. DofiAvatar-5B needs a
 
 *One accelerator per model. Real-time factor (RTF) is inference time divided by video duration. We estimate costs using equivalent H20 rental rates. EMTD and HDTF columns show Overall scores for speech-to-video generation (Tables 3–5).*
 
-**Head-to-head with FlowAct-r1.** On the same Ascend 910B4, DofiAvatar-5B scored higher on both public benchmarks at **one eighth of the estimated cost**. In a blind study of 46 video pairs, five raters independently judged each pair. Votes for DofiAvatar-5B exceeded votes for FlowAct-r1 by **32.8 percentage points** overall (Figure 7).
+**Comparison with FlowAct-r1.** On the same Ascend 910B4, DofiAvatar-5B scored higher on both public benchmarks at **one-eighth of the estimated cost**. In a blind study, five raters independently evaluated each of 46 video pairs. They preferred DofiAvatar-5B over FlowAct-r1 by a margin of **32.8 percentage points** (Figure 7).
 
 <details>
 <summary><strong>All eight evaluation sets</strong> · DofiAvatar-5B leads the streaming group on seven</summary>
