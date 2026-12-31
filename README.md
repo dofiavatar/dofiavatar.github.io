@@ -1,13 +1,16 @@
 <h1 align="center"><img src="assets/mark.svg" width="32" alt=""> DofiAvatar</h1>
 
 <p align="center">
-  <strong>Towards Cost-Efficient and Deployable Real-Time Avatar Generation</strong><br>
+  <a href="https://arxiv.org/pdf/2612.47762"><strong>Towards Cost-Efficient and Deployable Real-Time Avatar Generation</strong></a><br>
   AI Interaction Group, Douyin, ByteDance
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/pdf/2612.47762"><strong>Paper (arXiv) ↗</strong></a> &nbsp;·&nbsp;
-  <a href="https://dofiavatar.github.io/"><strong>Project page ↗</strong></a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/pdf/2612.47762"><strong>Paper (PDF) ↗</strong> &nbsp;arXiv:2612.47762</a> &nbsp;·&nbsp;
+  <a href="https://dofiavatar.github.io/"><strong>Project page ↗</strong></a>
+</p>
+
+<p align="center">
   <a href="#demos">Demos</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
