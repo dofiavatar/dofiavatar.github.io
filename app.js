@@ -1,15 +1,5 @@
 'use strict';
 
-// Set this to the paper's https://arxiv.org/abs/ URL when available.
-const arxivUrl = '';
-if (/^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{4,5}(?:v\d+)?$/.test(arxivUrl)) {
-  for (const link of document.querySelectorAll('a[data-paper]')) {
-    link.href = arxivUrl;
-    link.hidden = false;
-  }
-  document.querySelector('.modes-footnote').hidden = false;
-}
-
 const media = window.DOFI_MEDIA || [];
 const categoryNames = {talking:'Talking', singing:'Singing', 'virtual-ip':'Virtual Character', 'virtual-animals':'Virtual Animals', ti2v:'TI2V'};
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

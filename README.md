@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/pdf/2612.47762"><strong>Paper (arXiv) ↗</strong></a> &nbsp;·&nbsp;
   <a href="https://dofiavatar.github.io/"><strong>Project page ↗</strong></a> &nbsp;·&nbsp;
   <a href="#demos">Demos</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
@@ -97,9 +98,15 @@ Both models achieved the **highest Overall scores on EMTD and HDTF** in their re
 
 ```bibtex
 @misc{dofiavatar2026,
-  title  = {{DofiAvatar}: Towards Cost-Efficient and Deployable Real-Time Avatar Generation},
-  author = {{AI Interaction Group, Douyin, ByteDance}},
-  year   = {2026},
-  note   = {Technical report}
+  title         = {{DofiAvatar}: Towards Cost-Efficient and Deployable Real-Time Avatar Generation},
+  author        = {Xulu Zhang and Yuanhang Li and Taiheng Zhang and
+                   Shujie Luo and Huaxin Zhang and Yizhen Shao and
+                   Min Chen and Longtao Wang and Junze Yu and
+                   Han Zhang},
+  year          = {2026},
+  eprint        = {2612.47762},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/pdf/2612.47762}
 }
 ```
