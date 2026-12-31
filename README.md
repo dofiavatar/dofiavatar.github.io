@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/pdf/2612.47762"><strong>Paper (PDF) ↗</strong> &nbsp;arXiv:2612.47762</a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/pdf/2612.47762"><strong>Paper (PDF) ↗</strong></a> &nbsp;·&nbsp;
   <a href="https://dofiavatar.github.io/"><strong>Project page ↗</strong></a>
 </p>
 
